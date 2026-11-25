@@ -448,6 +448,7 @@ footer{font-size:12px}
 <section class="closing"><div class="wrap"><div class="closing-box reveal"><h2>Меньше ручной рутины. Больше внимания к клиенту.</h2><p>AI Warranty Intake помогает превратить разрозненные документы в структурированную заявку, которую специалисту проще проверить и обработать.</p><a class="btn" href="#top">Вернуться наверх ↑</a></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 AI Warranty Intake · Учебный проект</span><span>Product concept · MVP · Team project</span></div></footer>
+<script src="./navigation.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const progress=$('#progress');
@@ -465,8 +466,7 @@ function updateJourney(){
 addEventListener('scroll',updateJourney,{passive:true});
 addEventListener('resize',updateJourney);
 journeyButton.addEventListener('click',()=>{
-  const candidates=$('main section');
-  const next=candidates.find(section=>section.getBoundingClientRect().top>115);
+  const next=findNextSection($$('main section'));
   (next||$('#top')).scrollIntoView({behavior:'smooth',block:'start'});
 });
 updateJourney();
